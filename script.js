@@ -72,7 +72,7 @@ function animateSlidePosition(slide, previousRect) {
       { transform: currentTransform },
     ],
     {
-      duration: 850,
+      duration: 2550,
       easing: "cubic-bezier(0.22, 0.68, 0, 1)",
     },
   );
