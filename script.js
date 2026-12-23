@@ -24,7 +24,7 @@ Jangan tinggalkan Tuhan, dan jangan saling meninggalkan. Berbeda pendapat boleh,
 
 Semoga di tahun yang penuh sukacita dan penuh kasih ini, kita saling memaafkan
 
-Selamat Natal dan Tahun Baru. Tuhan Yesus memberkati. Horas !!!
+Selamat Natal 2026 dan Tahun Baru 2027. Tuhan Yesus memberkati. Horas !!!
 
 Salam kasih,
 J. Situmorang & D. br. Manalu`;

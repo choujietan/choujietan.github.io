@@ -132,15 +132,16 @@ a {
 .envelope-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  font-size: clamp(0.78rem, 2.2vw, 1.45rem);
   font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  white-space: nowrap;
   text-shadow: 0 2px 0 rgba(247, 241, 223, 0.12), 0 14px 30px rgba(0, 0, 0, 0.35);
 }
 
 .envelope-title em {
-  display: block;
+  display: inline;
   color: var(--gold-bright);
   font-weight: 500;
 }
@@ -787,7 +788,7 @@ h1 {
   }
 
   .envelope-title {
-    font-size: clamp(2rem, 9vw, 2.7rem);
+    font-size: clamp(0.78rem, 3vw, 1.35rem);
   }
 
   .envelope-trigger {
