@@ -1,0 +1,172 @@
+const snowContainer = document.querySelector(".snow");
+const snowflakeCount = 34;
+
+for (let index = 0; index < snowflakeCount; index += 1) {
+  const snowflake = document.createElement("span");
+  snowflake.className = "snowflake";
+  snowflake.style.left = `${Math.random() * 100}%`;
+  snowflake.style.animationDuration = `${8 + Math.random() * 12}s`;
+  snowflake.style.animationDelay = `${Math.random() * -18}s`;
+  snowflake.style.opacity = `${0.2 + Math.random() * 0.6}`;
+  snowContainer.append(snowflake);
+}
+
+const copyButton = document.querySelector(".copy-button");
+const copyLabel = document.querySelector(".copy-label");
+const toast = document.querySelector(".toast");
+const greetingText = `Selamat Natal 2026 & Tahun Baru 2027
+
+Keluarga yang kami kasihi,
+
+Di momen Natal ini, kiranya kasih itu tinggal di rumah kita masing-masing, memberi kekuatan, kesehatan, dan damai sejahtera.
+
+Jangan tinggalkan Tuhan, dan jangan saling meninggalkan. Berbeda pendapat boleh, putus persaudaraan jangan.
+
+Semoga di tahun yang penuh sukacita dan penuh kasih ini, kita saling memaafkan
+
+Selamat Natal dan Tahun Baru. Tuhan Yesus memberkati. Horas !!!
+
+Salam kasih,
+J. Situmorang & D. br. Manalu`;
+let toastTimeout;
+let copyLabelTimeout;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 3000);
+}
+
+const album = document.querySelector(".album");
+const albumSlides = Array.from(document.querySelectorAll(".album-slide"));
+const albumDots = Array.from(document.querySelectorAll(".album-dots button"));
+const albumPlayButton = document.querySelector(".album-play");
+const albumCount = document.querySelector(".album-count");
+let activeSlide = 0;
+let albumTimer;
+
+function showSlide(index) {
+  activeSlide = (index + albumSlides.length) % albumSlides.length;
+  const previousSlide = (activeSlide + albumSlides.length - 1) % albumSlides.length;
+  const nextSlide = (activeSlide + 1) % albumSlides.length;
+  albumCount.textContent = `${String(activeSlide + 1).padStart(2, "0")} / ${String(albumSlides.length).padStart(2, "0")}`;
+
+  albumSlides.forEach((slide, slideIndex) => {
+    slide.classList.toggle("is-active", slideIndex === activeSlide);
+    slide.classList.toggle("is-prev", slideIndex === previousSlide);
+    slide.classList.toggle("is-next", slideIndex === nextSlide);
+    slide.setAttribute("aria-hidden", String(slideIndex !== activeSlide));
+  });
+
+  albumDots.forEach((dot, dotIndex) => {
+    if (dotIndex === activeSlide) {
+      dot.setAttribute("aria-current", "true");
+    } else {
+      dot.removeAttribute("aria-current");
+    }
+  });
+}
+
+function startAlbum() {
+  window.clearInterval(albumTimer);
+  albumTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+  albumPlayButton.textContent = "Jeda album";
+  albumPlayButton.setAttribute("aria-pressed", "true");
+}
+
+function pauseAlbum() {
+  window.clearInterval(albumTimer);
+  albumPlayButton.textContent = "Putar album";
+  albumPlayButton.setAttribute("aria-pressed", "false");
+}
+
+document.querySelector(".album-previous").addEventListener("click", () => {
+  showSlide(activeSlide - 1);
+});
+document.querySelector(".album-next").addEventListener("click", () => {
+  showSlide(activeSlide + 1);
+});
+albumDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showSlide(index));
+});
+albumPlayButton.addEventListener("click", () => {
+  if (albumPlayButton.getAttribute("aria-pressed") === "true") {
+    pauseAlbum();
+  } else {
+    startAlbum();
+  }
+});
+album.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
+  if (event.key === "ArrowRight") showSlide(activeSlide + 1);
+});
+showSlide(0);
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  pauseAlbum();
+} else {
+  startAlbum();
+}
+
+const backgroundAudio = document.querySelector(".background-audio");
+const musicButton = document.querySelector(".music-toggle");
+const musicStatus = document.querySelector(".music-status");
+
+function updateMusicButton(isPlaying) {
+  musicButton.setAttribute("aria-pressed", String(isPlaying));
+  musicButton.setAttribute("aria-label", isPlaying ? "Jeda musik" : "Putar musik");
+  musicButton.querySelector("[aria-hidden='true']").textContent = isPlaying ? "Ⅱ" : "▶";
+  musicStatus.textContent = isPlaying ? "Musik diputar" : "Putar musik";
+}
+
+async function playMusic() {
+  try {
+    await backgroundAudio.play();
+  } catch (error) {
+    updateMusicButton(false);
+    if (error.name === "NotAllowedError") {
+      showToast("Browser memblokir autoplay. Tekan Putar musik untuk mendengarkan.");
+    } else {
+      musicStatus.textContent = "Audio tidak tersedia";
+      showToast("Musik tidak dapat diputar di browser ini.");
+    }
+  }
+}
+
+backgroundAudio.addEventListener("play", () => updateMusicButton(true));
+backgroundAudio.addEventListener("pause", () => updateMusicButton(false));
+musicButton.addEventListener("click", () => {
+  if (backgroundAudio.paused) {
+    void playMusic();
+  } else {
+    backgroundAudio.pause();
+  }
+});
+function retryMusicAfterGesture(event) {
+  if (event.target instanceof Element && event.target.closest(".music-toggle")) {
+    return;
+  }
+  void playMusic();
+}
+
+document.addEventListener("pointerdown", retryMusicAfterGesture, { once: true });
+document.addEventListener("keydown", retryMusicAfterGesture, { once: true });
+void playMusic();
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(greetingText);
+    copyLabel.textContent = "Tersalin!";
+    showToast("Ucapan berhasil disalin.");
+  } catch {
+    copyLabel.textContent = "Gagal menyalin";
+    showToast("Clipboard tidak tersedia di browser ini.");
+  }
+
+  window.clearTimeout(copyLabelTimeout);
+  copyLabelTimeout = window.setTimeout(() => {
+    copyLabel.textContent = "Salin ucapan";
+  }, 3000);
+});
