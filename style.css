@@ -27,9 +27,9 @@ body {
   overflow-x: hidden;
   color: var(--cream);
   background:
-    radial-gradient(ellipse at 75% 39%, rgba(55, 96, 67, 0.4), transparent 35%),
-    radial-gradient(ellipse at 12% 87%, rgba(44, 80, 57, 0.25), transparent 34%),
-    linear-gradient(135deg, var(--forest), var(--forest-deep));
+    radial-gradient(ellipse at 75% 39%, rgba(139, 57, 51, 0.34), transparent 36%),
+    radial-gradient(ellipse at 12% 87%, rgba(94, 38, 43, 0.3), transparent 35%),
+    linear-gradient(135deg, #3b1a20, #1a1117);
   font-family: var(--sans);
 }
 
@@ -106,8 +106,8 @@ a {
   place-items: center;
   padding: 24px;
   background:
-    radial-gradient(ellipse at 50% 44%, rgba(56, 95, 65, 0.34), transparent 44%),
-    rgba(7, 23, 18, 0.72);
+    radial-gradient(ellipse at 50% 44%, rgba(145, 62, 55, 0.28), transparent 44%),
+    rgba(28, 11, 15, 0.72);
   backdrop-filter: blur(9px);
   opacity: 1;
   transition: opacity 650ms ease, visibility 650ms ease;
@@ -594,7 +594,7 @@ h1 {
   z-index: -1;
   inset: 14% 12%;
   border-radius: 50%;
-  background: rgba(99, 133, 87, 0.18);
+  background: rgba(196, 132, 72, 0.13);
   content: "";
   filter: blur(55px);
   pointer-events: none;
@@ -646,9 +646,12 @@ h1 {
   grid-column: 2;
   overflow: hidden;
   margin: 0;
-  border-radius: 5px;
+  border: 1px solid rgba(231, 199, 123, 0.78);
+  border-radius: 6px;
   background: transparent;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(231, 199, 123, 0.1);
   opacity: 0;
   transform: scale(0.94);
   transition:
@@ -670,6 +673,7 @@ h1 {
     rgba(0, 0, 0, 0.2)
   );
   box-shadow:
+    inset 0 0 0 1px rgba(243, 221, 160, 0.42),
     inset 0 1px 2px rgba(255, 255, 255, 0.2),
     inset 0 -12px 24px rgba(5, 19, 13, 0.18);
   content: "";
