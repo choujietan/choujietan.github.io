@@ -292,7 +292,7 @@ a {
   border-radius: 5px;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.1), transparent 52%),
-    linear-gradient(145deg, #405a46, #30483a);
+    linear-gradient(145deg, #85413c, #693432);
   filter: drop-shadow(0 16px 19px rgba(0, 0, 0, 0.3));
 }
 
@@ -303,7 +303,7 @@ a {
   border-radius: 5px;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 58%),
-    linear-gradient(145deg, #385340, #2a4335);
+    linear-gradient(145deg, #7d3935, #5f302e);
   clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -311,7 +311,7 @@ a {
   z-index: 4;
   bottom: 92px;
   height: 146px;
-  background: linear-gradient(155deg, #4a6349, #344d39);
+  background: linear-gradient(155deg, #95443f, #6f3430);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: rotateX(0);
   transform-origin: 50% 0;
