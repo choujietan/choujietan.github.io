@@ -144,16 +144,31 @@ musicButton.addEventListener("click", () => {
     backgroundAudio.pause();
   }
 });
-function retryMusicAfterGesture(event) {
-  if (event.target instanceof Element && event.target.closest(".music-toggle")) {
-    return;
-  }
-  void playMusic();
-}
 
-document.addEventListener("pointerdown", retryMusicAfterGesture, { once: true });
-document.addEventListener("keydown", retryMusicAfterGesture, { once: true });
-void playMusic();
+const envelopeScreen = document.querySelector(".envelope-screen");
+const envelopeButton = document.querySelector(".envelope-trigger");
+const pageContent = document.querySelector("#page-content");
+const greetingTitle = document.querySelector("#greeting-title");
+
+envelopeButton.addEventListener("click", () => {
+  envelopeButton.disabled = true;
+  envelopeButton.classList.add("is-opening");
+  envelopeButton.setAttribute("aria-label", "Amplop terbuka");
+  void playMusic();
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const openDelay = reducedMotion ? 40 : 1200;
+  const fadeDuration = reducedMotion ? 20 : 650;
+
+  window.setTimeout(() => {
+    envelopeScreen.classList.add("is-dismissed");
+    window.setTimeout(() => {
+      envelopeScreen.remove();
+      pageContent.inert = false;
+      greetingTitle.focus({ preventScroll: true });
+    }, fadeDuration);
+  }, openDelay);
+});
 
 copyButton.addEventListener("click", async () => {
   try {

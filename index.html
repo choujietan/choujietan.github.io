@@ -14,7 +14,28 @@
   </head>
   <body>
     <div class="snow" aria-hidden="true"></div>
-    <main class="page">
+    <section class="envelope-screen" id="envelope-screen" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+      <div class="envelope-intro">
+        <p class="eyebrow"><span></span> Sebuah ucapan untuk keluarga</p>
+        <h1 class="envelope-title" id="envelope-title">Ada pesan hangat <em>untuk Anda</em></h1>
+        <button class="envelope-trigger" type="button" aria-label="Buka amplop dan putar musik">
+          <span class="envelope-letter" aria-hidden="true">
+            <span class="letter-kicker">Dengan kasih</span>
+            <strong>Selamat Natal</strong>
+            <span>2026 &amp; Tahun Baru 2027</span>
+            <span class="letter-star">✦</span>
+          </span>
+          <span class="envelope-back" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-body" aria-hidden="true"></span>
+          <span class="envelope-seal" aria-hidden="true">✦</span>
+        </button>
+        <p class="envelope-instruction">Tekan amplop untuk membuka ucapan dan memutar musik</p>
+        <p class="envelope-sender">J. Situmorang &amp; D. br. Manalu</p>
+      </div>
+    </section>
+
+    <main class="page" id="page-content" inert>
       <header class="topbar">
         <a class="brand" href="#" aria-label="Halaman ucapan Natal">
           <svg class="brand-tree" viewBox="0 0 40 48" aria-hidden="true">
@@ -36,7 +57,7 @@
       <section class="greeting" aria-labelledby="greeting-title">
         <article class="copy">
           <p class="eyebrow"><span></span> Dengan kasih di hari Natal</p>
-          <h1 id="greeting-title">
+          <h1 id="greeting-title" tabindex="-1">
             Selamat Natal <span class="year">2026</span>
             <span class="headline-second"><span class="ampersand">&amp;</span> Tahun Baru <span class="year">2027</span></span>
           </h1>
@@ -106,7 +127,7 @@
         </section>
       </section>
     </main>
-    <audio class="background-audio" autoplay loop preload="auto" aria-hidden="true">
+    <audio class="background-audio" loop preload="auto" aria-hidden="true">
       <source src="Audio/Jingle%20Bells%20(Instrumental).mp3" type="audio/mpeg" />
       Browser Anda tidak mendukung pemutar audio.
     </audio>
