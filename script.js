@@ -11,7 +11,7 @@ for (let index = 0; index < snowflakeCount; index += 1) {
   snowflake.style.height = `${size}px`;
   snowflake.style.animationDuration = `${8 + Math.random() * 12}s`;
   snowflake.style.animationDelay = `${Math.random() * -18}s`;
-  snowflake.style.opacity = `${0.2 + Math.random() * 0.6}`;
+  snowflake.style.opacity = `${(0.2 + Math.random() * 0.6) * 0.7}`;
   snowContainer.append(snowflake);
 }
 
@@ -27,7 +27,7 @@ for (let index = 0; index < leafCount; index += 1) {
   leaf.style.height = `${size * 1.35}px`;
   leaf.style.animationDuration = `${14 + Math.random() * 12}s`;
   leaf.style.animationDelay = `${Math.random() * -24}s`;
-  leaf.style.opacity = `${0.45 + Math.random() * 0.35}`;
+  leaf.style.opacity = `${(0.45 + Math.random() * 0.35) * 0.7}`;
   leaf.style.setProperty("--leaf-color", leafColors[index % leafColors.length]);
   snowContainer.append(leaf);
 }
