@@ -141,7 +141,8 @@ a {
 }
 
 .envelope-title em {
-  display: inline;
+  display: block;
+  margin-top: 5px;
   color: var(--gold-bright);
   font-weight: 500;
 }
