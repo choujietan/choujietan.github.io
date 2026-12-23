@@ -1,14 +1,35 @@
 const snowContainer = document.querySelector(".snow");
-const snowflakeCount = 34;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const snowflakeCount = prefersReducedMotion ? 0 : 38;
 
 for (let index = 0; index < snowflakeCount; index += 1) {
   const snowflake = document.createElement("span");
+  const size = 5 + Math.random() * 5;
   snowflake.className = "snowflake";
   snowflake.style.left = `${Math.random() * 100}%`;
+  snowflake.style.width = `${size}px`;
+  snowflake.style.height = `${size}px`;
   snowflake.style.animationDuration = `${8 + Math.random() * 12}s`;
   snowflake.style.animationDelay = `${Math.random() * -18}s`;
   snowflake.style.opacity = `${0.2 + Math.random() * 0.6}`;
   snowContainer.append(snowflake);
+}
+
+const leafColors = ["#d39145", "#ba5743", "#e0b25b", "#9f4439"];
+const leafCount = prefersReducedMotion ? 0 : 14;
+
+for (let index = 0; index < leafCount; index += 1) {
+  const leaf = document.createElement("span");
+  const size = 12 + Math.random() * 7;
+  leaf.className = "falling-leaf";
+  leaf.style.left = `${Math.random() * 100}%`;
+  leaf.style.width = `${size}px`;
+  leaf.style.height = `${size * 1.35}px`;
+  leaf.style.animationDuration = `${14 + Math.random() * 12}s`;
+  leaf.style.animationDelay = `${Math.random() * -24}s`;
+  leaf.style.opacity = `${0.45 + Math.random() * 0.35}`;
+  leaf.style.setProperty("--leaf-color", leafColors[index % leafColors.length]);
+  snowContainer.append(leaf);
 }
 
 const copyButton = document.querySelector(".copy-button");
@@ -155,7 +176,7 @@ album.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") showSlide(activeSlide + 1);
 });
 showSlide(0);
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (prefersReducedMotion) {
   pauseAlbum();
 } else {
   startAlbum();
