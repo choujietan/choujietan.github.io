@@ -200,6 +200,7 @@ const envelopeScreen = document.querySelector(".envelope-screen");
 const envelopeButton = document.querySelector(".envelope-trigger");
 const pageContent = document.querySelector("#page-content");
 const greetingTitle = document.querySelector("#greeting-title");
+const shareButton = document.querySelector(".share-button");
 
 envelopeButton.addEventListener("click", () => {
   envelopeButton.disabled = true;
@@ -216,9 +217,30 @@ envelopeButton.addEventListener("click", () => {
     window.setTimeout(() => {
       envelopeScreen.remove();
       pageContent.inert = false;
+      pageContent.classList.add("is-revealed");
       greetingTitle.focus({ preventScroll: true });
     }, fadeDuration);
   }, openDelay);
+});
+
+shareButton.addEventListener("click", async () => {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url: window.location.href });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        showToast("Halaman tidak dapat dibagikan dari browser ini.");
+      }
+    }
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast("Tautan halaman berhasil disalin.");
+  } catch {
+    showToast("Tautan halaman tidak dapat disalin dari browser ini.");
+  }
 });
 
 copyButton.addEventListener("click", async () => {
