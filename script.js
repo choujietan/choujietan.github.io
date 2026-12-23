@@ -47,9 +47,55 @@ const albumPlayButton = document.querySelector(".album-play");
 const albumCount = document.querySelector(".album-count");
 let activeSlide = 0;
 let albumTimer;
+const slideAnimations = new WeakMap();
+
+function animateSlidePosition(slide, previousRect) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !slide.animate) {
+    return;
+  }
+
+  slideAnimations.get(slide)?.cancel();
+  const currentRect = slide.getBoundingClientRect();
+  const currentTransform = slide.classList.contains("is-active")
+    ? "scale(1.015) translateY(-2px)"
+    : "scale(0.93)";
+  const offsetX =
+    previousRect.left + previousRect.width / 2 - (currentRect.left + currentRect.width / 2);
+  const offsetY =
+    previousRect.top + previousRect.height / 2 - (currentRect.top + currentRect.height / 2);
+
+  const animation = slide.animate(
+    [
+      {
+        transform: `translate(${offsetX}px, ${offsetY}px) scale(${previousRect.width / currentRect.width}, ${previousRect.height / currentRect.height})`,
+      },
+      { transform: currentTransform },
+    ],
+    {
+      duration: 850,
+      easing: "cubic-bezier(0.22, 0.68, 0, 1)",
+    },
+  );
+  slideAnimations.set(slide, animation);
+  animation.onfinish = () => {
+    if (slideAnimations.get(slide) === animation) {
+      slideAnimations.delete(slide);
+    }
+  };
+}
 
 function showSlide(index) {
-  activeSlide = (index + albumSlides.length) % albumSlides.length;
+  const nextIndex = (index + albumSlides.length) % albumSlides.length;
+  const outgoingSlide = albumSlides[activeSlide];
+  const incomingSlide = albumSlides[nextIndex];
+  const isAdjacent =
+    nextIndex !== activeSlide &&
+    (nextIndex === (activeSlide + 1) % albumSlides.length ||
+      nextIndex === (activeSlide + albumSlides.length - 1) % albumSlides.length);
+  const outgoingRect = isAdjacent ? outgoingSlide.getBoundingClientRect() : null;
+  const incomingRect = isAdjacent ? incomingSlide.getBoundingClientRect() : null;
+
+  activeSlide = nextIndex;
   const previousSlide = (activeSlide + albumSlides.length - 1) % albumSlides.length;
   const nextSlide = (activeSlide + 1) % albumSlides.length;
   albumCount.textContent = `${String(activeSlide + 1).padStart(2, "0")} / ${String(albumSlides.length).padStart(2, "0")}`;
@@ -68,6 +114,11 @@ function showSlide(index) {
       dot.removeAttribute("aria-current");
     }
   });
+
+  if (outgoingRect && incomingRect) {
+    animateSlidePosition(outgoingSlide, outgoingRect);
+    animateSlidePosition(incomingSlide, incomingRect);
+  }
 }
 
 function startAlbum() {
